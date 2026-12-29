@@ -139,6 +139,7 @@ class PerformanceLoRA(Enum):
 class Steps(IntEnum):
     QUALITY = 60
     SPEED = 30
+    HIGH_SPEED = 15
     EXTREME_SPEED = 8
     LIGHTNING = 4
     HYPER_SD = 4
@@ -151,6 +152,7 @@ class Steps(IntEnum):
 class StepsUOV(IntEnum):
     QUALITY = 36
     SPEED = 18
+    HIGH_SPEED = 12
     EXTREME_SPEED = 8
     LIGHTNING = 4
     HYPER_SD = 4
@@ -159,6 +161,7 @@ class StepsUOV(IntEnum):
 class Performance(Enum):
     QUALITY = 'Quality'
     SPEED = 'Speed'
+    HIGH_SPEED = 'High Speed'
     EXTREME_SPEED = 'Extreme Speed'
     LIGHTNING = 'Lightning'
     HYPER_SD = 'Hyper-SD'
