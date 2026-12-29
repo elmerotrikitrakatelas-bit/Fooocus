@@ -3,11 +3,6 @@ import sys
 import modules.config
 import numpy as np
 import torch
-from extras.GroundingDINO.util.inference import default_groundingdino
-from extras.sam.predictor import SamPredictor
-from rembg import remove, new_session
-from segment_anything import sam_model_registry
-from segment_anything.utils.amg import remove_small_regions
 
 
 class SAMOptions:
@@ -36,6 +31,8 @@ def optimize_masks(masks: torch.Tensor) -> torch.Tensor:
     """
     removes small disconnected regions and holes
     """
+    from segment_anything.utils.amg import remove_small_regions
+
     fine_masks = []
     for mask in masks.to('cpu').numpy():  # masks: [num_masks, 1, h, w]
         fine_masks.append(remove_small_regions(mask[0], 400, mode="holes")[0])
@@ -59,6 +56,13 @@ def generate_mask_from_image(image: np.ndarray, mask_model: str = 'sam', extras=
         image = image['image']
 
     if mask_model != 'sam' or sam_options is None:
+        try:
+            from rembg import remove, new_session
+        except ImportError as e:
+            raise RuntimeError(
+                "rembg is not installed. Auto-mask generation is disabled in this lightweight Colab fork."
+            ) from e
+
         result = remove(
             image,
             session=new_session(mask_model, **extras),
@@ -67,6 +71,15 @@ def generate_mask_from_image(image: np.ndarray, mask_model: str = 'sam', extras=
         )
 
         return result, dino_detection_count, sam_detection_count, sam_detection_on_mask_count
+
+    try:
+        from extras.GroundingDINO.util.inference import default_groundingdino
+        from extras.sam.predictor import SamPredictor
+        from segment_anything import sam_model_registry
+    except ImportError as e:
+        raise RuntimeError(
+            "GroundingDINO / segment_anything are not installed. Auto-mask generation is disabled in this lightweight Colab fork."
+        ) from e
 
     detections, boxes, logits, phrases = default_groundingdino(
         image=image,

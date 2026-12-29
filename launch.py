@@ -10,6 +10,7 @@ os.chdir(root)
 
 os.environ["PYTORCH_ENABLE_MPS_FALLBACK"] = "1"
 os.environ["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = "0.0"
+os.environ.setdefault("MPLBACKEND", "Agg")
 if "GRADIO_SERVER_PORT" not in os.environ:
     os.environ["GRADIO_SERVER_PORT"] = "7865"
 
@@ -53,7 +54,10 @@ def prepare_environment():
             elif platform.system() == "Linux":
                 run_pip(f"install -U -I --no-deps {xformers_package}", "xformers")
 
-    if REINSTALL_ALL or not requirements_met(requirements_file):
+    skip_reqs = os.environ.get('SKIP_REQS', "1") == "1"
+    if skip_reqs:
+        print("Skipping requirements check/install (set SKIP_REQS=0 to enable).")
+    elif REINSTALL_ALL or not requirements_met(requirements_file):
         run_pip(f"install -r \"{requirements_file}\"", "requirements")
 
     return
