@@ -1140,7 +1140,7 @@ def dump_default_english_config():
 
 _gradio6_css = """
 :root {
-    --main-view-h: clamp(480px, calc(100vh - 180px), 1400px);
+    --main-view-h: clamp(480px, calc(100vh - 28px), 1400px);
 }
 .main_view {
     height: var(--main-view-h) !important;
