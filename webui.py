@@ -162,12 +162,12 @@ with shared.gradio_root:
                                             buttons=['download'],
                                             elem_classes=['main_view'])
                 progress_gallery = gr.Gallery(label='Finished Images', show_label=True, object_fit='contain',
-                                              height=768, visible=False, buttons=['download', 'share'],
+                                              height=768, visible=False, buttons=['download'],
                                               elem_classes=['main_view', 'image_gallery'])
             progress_html = gr.HTML(value=modules.html.make_progress_html(32, 'Progress 32%'), visible=False,
                                     elem_id='progress-bar', elem_classes='progress-bar')
             gallery = gr.Gallery(label='Gallery', show_label=False, object_fit='contain', visible=True, height=768,
-                                 buttons=['download', 'share'],
+                                 buttons=['download'],
                                  elem_classes=['resizable_area', 'main_view', 'final_gallery', 'image_gallery'],
                                  elem_id='final_gallery')
             with gr.Row():
@@ -1139,15 +1139,18 @@ def dump_default_english_config():
 # dump_default_english_config()
 
 _gradio6_css = """
+:root {
+    --main-view-h: clamp(480px, calc(100vh - 180px), 1400px);
+}
 .main_view {
-    height: 768px !important;
-    max-height: 768px !important;
+    height: var(--main-view-h) !important;
+    max-height: var(--main-view-h) !important;
 }
 .main_view .image-container,
 .main_view .image-frame {
     width: 100% !important;
     height: 100% !important;
-    max-height: 768px !important;
+    max-height: var(--main-view-h) !important;
     overflow: hidden !important;
 }
 .main_view .image-container img,
@@ -1158,7 +1161,7 @@ _gradio6_css = """
 }
 .main_view .grid-wrap {
     height: 100% !important;
-    max-height: 768px !important;
+    max-height: var(--main-view-h) !important;
     overflow-y: auto !important;
 }
 .main_view .grid-wrap .grid-container:has(> :only-child) {
@@ -1166,18 +1169,18 @@ _gradio6_css = """
     align-items: center !important;
     justify-content: center !important;
     height: 100% !important;
-    max-height: 768px !important;
+    max-height: var(--main-view-h) !important;
     overflow: hidden !important;
 }
 .main_view .grid-wrap .grid-container:has(> :only-child) > * {
     width: 100% !important;
     height: 100% !important;
-    max-height: 768px !important;
+    max-height: var(--main-view-h) !important;
 }
 .main_view .grid-wrap img {
     width: 100% !important;
     height: 100% !important;
-    max-height: 740px !important;
+    max-height: calc(var(--main-view-h) - 24px) !important;
     object-fit: contain !important;
 }
 """
