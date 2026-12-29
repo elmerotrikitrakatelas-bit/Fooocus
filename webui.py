@@ -1147,6 +1147,12 @@ _gradio6_css = """
     max-height: 768px !important;
     overflow: hidden !important;
 }
+.main_view .image-container img,
+.main_view .image-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
 .main_view .grid-wrap {
     height: 100% !important;
     max-height: 768px !important;
@@ -1165,42 +1171,11 @@ _gradio6_css = """
     height: 100% !important;
     max-height: 768px !important;
 }
-.main_view img {
+.main_view .grid-wrap img {
     width: 100% !important;
     height: 100% !important;
-    object-fit: contain !important;
-}
-.main_view .grid-wrap img {
     max-height: 740px !important;
-}
-.main_view .preview {
-    height: 100% !important;
-    max-height: 768px !important;
-}
-.main_view .preview img {
-    max-height: calc(768px - 72px) !important;
-}
-/* Fullscreen: show image at true 100% native size with scroll */
-.main_view:fullscreen,
-.main_view .fixed,
-.main_view .fullscreen,
-.main_view .preview.fixed,
-.main_view .preview.fullscreen {
-    height: 100vh !important;
-    max-height: 100vh !important;
-    overflow: auto !important;
-}
-.main_view:fullscreen img,
-.main_view .fixed img,
-.main_view .fullscreen img,
-.main_view .preview.fixed img,
-.main_view .preview.fullscreen img {
-    width: auto !important;
-    height: auto !important;
-    max-width: none !important;
-    max-height: none !important;
-    margin: auto !important;
-    object-fit: none !important;
+    object-fit: contain !important;
 }
 """
 
