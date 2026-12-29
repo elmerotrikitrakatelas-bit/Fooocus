@@ -197,4 +197,4 @@ for name, value in Performance.list():
     restricted_text = ''
     if Performance.has_restricted_features(value):
         restricted_text = '*'
-    performance_selections.append((f'{value} <span style="color: grey;"> \U00002223  {Steps[name].value} steps {restricted_text}</span>', Performance[name].value))
+    performance_selections.append((f'{value}  \U00002223  {Steps[name].value} steps {restricted_text}'.rstrip(), Performance[name].value))

@@ -1135,7 +1135,20 @@ def dump_default_english_config():
 
 # dump_default_english_config()
 
-shared.gradio_root.launch(
+_gradio6_css = """
+.main_view img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+}
+.main_view .image-container,
+.main_view .image-frame {
+    width: 100% !important;
+    height: 100% !important;
+}
+"""
+
+launch_kwargs = dict(
     inbrowser=args_manager.args.in_browser,
     server_name=args_manager.args.listen,
     server_port=args_manager.args.port,
@@ -1144,3 +1157,8 @@ shared.gradio_root.launch(
     allowed_paths=[modules.config.path_outputs],
     blocked_paths=[constants.AUTH_FILENAME]
 )
+
+try:
+    shared.gradio_root.launch(**launch_kwargs, css=_gradio6_css)
+except TypeError:
+    shared.gradio_root.launch(**launch_kwargs)
