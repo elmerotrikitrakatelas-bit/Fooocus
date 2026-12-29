@@ -1180,7 +1180,7 @@ _gradio6_css = """
 .main_view .preview img {
     max-height: calc(768px - 72px) !important;
 }
-/* Fullscreen: use full viewport height instead of 768px cap */
+/* Fullscreen: show image at true 100% native size with scroll */
 .main_view:fullscreen,
 .main_view .fixed,
 .main_view .fullscreen,
@@ -1188,16 +1188,19 @@ _gradio6_css = """
 .main_view .preview.fullscreen {
     height: 100vh !important;
     max-height: 100vh !important;
+    overflow: auto !important;
 }
 .main_view:fullscreen img,
 .main_view .fixed img,
 .main_view .fullscreen img,
 .main_view .preview.fixed img,
 .main_view .preview.fullscreen img {
-    height: calc(100vh - 72px) !important;
-    max-height: calc(100vh - 72px) !important;
-    width: 100% !important;
-    object-fit: contain !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: auto !important;
+    object-fit: none !important;
 }
 """
 
