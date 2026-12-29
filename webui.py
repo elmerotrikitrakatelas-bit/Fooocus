@@ -1148,14 +1148,30 @@ _gradio6_css = """
     overflow: hidden !important;
 }
 .main_view .grid-wrap {
+    height: 100% !important;
     max-height: 768px !important;
     overflow-y: auto !important;
+}
+.main_view .grid-wrap .grid-container:has(> :only-child) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    max-height: 768px !important;
+    overflow: hidden !important;
+}
+.main_view .grid-wrap .grid-container:has(> :only-child) > * {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 768px !important;
 }
 .main_view img {
     width: 100% !important;
     height: 100% !important;
-    max-height: 768px !important;
     object-fit: contain !important;
+}
+.main_view .grid-wrap img {
+    max-height: 740px !important;
 }
 .main_view .preview {
     height: 100% !important;
@@ -1163,6 +1179,25 @@ _gradio6_css = """
 }
 .main_view .preview img {
     max-height: calc(768px - 72px) !important;
+}
+/* Fullscreen: use full viewport height instead of 768px cap */
+.main_view:fullscreen,
+.main_view .fixed,
+.main_view .fullscreen,
+.main_view .preview.fixed,
+.main_view .preview.fullscreen {
+    height: 100vh !important;
+    max-height: 100vh !important;
+}
+.main_view:fullscreen img,
+.main_view .fixed img,
+.main_view .fullscreen img,
+.main_view .preview.fixed img,
+.main_view .preview.fullscreen img {
+    height: calc(100vh - 72px) !important;
+    max-height: calc(100vh - 72px) !important;
+    width: 100% !important;
+    object-fit: contain !important;
 }
 """
 
