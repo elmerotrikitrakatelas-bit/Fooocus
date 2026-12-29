@@ -1139,22 +1139,30 @@ _gradio6_css = """
 .main_view {
     height: 768px !important;
     max-height: 768px !important;
-    overflow: hidden !important;
 }
 .main_view .image-container,
-.main_view .image-frame,
-.main_view .grid-wrap,
-.main_view .preview {
+.main_view .image-frame {
     width: 100% !important;
     height: 100% !important;
     max-height: 768px !important;
     overflow: hidden !important;
+}
+.main_view .grid-wrap {
+    max-height: 768px !important;
+    overflow-y: auto !important;
 }
 .main_view img {
     width: 100% !important;
     height: 100% !important;
     max-height: 768px !important;
     object-fit: contain !important;
+}
+.main_view .preview {
+    height: 100% !important;
+    max-height: 768px !important;
+}
+.main_view .preview img {
+    max-height: calc(768px - 72px) !important;
 }
 """
 
