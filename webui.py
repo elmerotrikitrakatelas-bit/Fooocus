@@ -1136,15 +1136,25 @@ def dump_default_english_config():
 # dump_default_english_config()
 
 _gradio6_css = """
+.main_view {
+    height: 768px !important;
+    max-height: 768px !important;
+    overflow: hidden !important;
+}
+.main_view .image-container,
+.main_view .image-frame,
+.main_view .grid-wrap,
+.main_view .preview {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 768px !important;
+    overflow: hidden !important;
+}
 .main_view img {
     width: 100% !important;
     height: 100% !important;
+    max-height: 768px !important;
     object-fit: contain !important;
-}
-.main_view .image-container,
-.main_view .image-frame {
-    width: 100% !important;
-    height: 100% !important;
 }
 """
 
